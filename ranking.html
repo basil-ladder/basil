@@ -1,18 +1,17 @@
 ---
-layout: page
+layout: beta
 title: Ranking
+permalink: /ranking.html
+classic_url: /classic/ranking.html
 ---
 {% raw %}
-<small>
-	The following table is sorted by ELO, % Win, # Won by default. To sort multiple columns simulatenously, hold
-	<em>shift</em> when clicking a second, third... column.
-	<p>Legend:
-		<i class="fas fa-lock"></i>: Rank changed recently and is locked
-	</p>
-</small>
-<div id="rankingTable">
-</div>
+<p class="ranking-help"><small>Click a column heading to sort.
+	<span class="rank-change down"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-down"></use></svg></span>
+	<span class="rank-change up"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-up"></use></svg></span>
+	rank went down or up recently,
+	<span class="rank-change"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg></span>
+	rank changed recently and is locked.</small></p>
+<div id="rankingTable"></div>
 <small id="srcRef"></small>
-</table>
-<script src="assets/js/ranking.js"></script>
+<script src="/assets/js/beta/ranking.js"></script>
 {% endraw %}

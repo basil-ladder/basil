@@ -10,7 +10,7 @@ const bot = (botName, extra = {}) => ({
     lastUpdated: NOW.getTime() / 1000 - 30 * day, ...extra,
 });
 
-async function showRanking(bots, url = '/beta/ranking.html') {
+async function showRanking(bots, url = '/ranking.html') {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(NOW);
     Element.prototype.scrollIntoView = () => {};
@@ -48,7 +48,7 @@ describe('ranking', () => {
     it('keeps the linked bot highlighted after sorting', async () => {
         // Regression: the highlight stayed on the row position instead of following the bot.
         await showRanking([bot('Alpha', { rating: 3100 }), bot('Bravo', { rating: 2900 }), bot('Charlie', { rating: 3000 })],
-            '/beta/ranking.html#Bravo');
+            '/ranking.html#Bravo');
         expect($('tr.linked').id).toBe('Bravo');
         $$('th button').find(b => b.textContent.includes('ELO')).click();
         await expect.poll(() => $('tbody tr').id).toBe('Alpha');
@@ -56,7 +56,7 @@ describe('ranking', () => {
     });
 
     it('ignores a malformed link instead of failing', async () => {
-        await showRanking([bot('Alpha')], '/beta/ranking.html#%E0%A4%A');
+        await showRanking([bot('Alpha')], '/ranking.html#%E0%A4%A');
         expect($$('tr.linked')).toHaveLength(0);
         expect($('tr[id="Alpha"]')).not.toBeNull();
     });

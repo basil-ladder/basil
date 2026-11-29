@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: beta
 title: "BWAPI 4.3.0 support"
 categories: basil bwapi
 ---

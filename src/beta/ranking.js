@@ -1,5 +1,5 @@
 import { html, render } from 'lit-html';
-import { dataBaseUrl, icon, prepareRankingBot, racecol, racename, raceDice, rankcol, rankValue, sortByRank } from './common.js';
+import { dataBaseUrl, icon, isRecentUpdate, prepareRankingBot, racecol, racename, raceDice, rankcol, rankValue, sortByRank } from './common.js';
 
 const srcUrl = dataBaseUrl + "stats/ranking.json";
 const container = document.querySelector("#rankingTable");
@@ -8,11 +8,8 @@ const fullFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", tim
 const dayFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 const recentFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-// Same rule as the "Recent Bot Updates" list on the home page: authors check whether their upload landed.
 function formatUpdated(bot) {
-    const date = bot.lastUpdated;
-    if (bot.enabled && Date.now() - date < 5 * 86400 * 1000) return recentFormat.format(date);
-    return dayFormat.format(date);
+    return (isRecentUpdate(bot) ? recentFormat : dayFormat).format(bot.lastUpdated);
 }
 
 const rankChange = bot =>
@@ -24,7 +21,7 @@ const rankChange = bot =>
 const botCell = bot => html`
 <td class="bot ${racecol(bot.race)}">
     <div>
-        <a class="name" href="/beta/bot.html?bot=${encodeURIComponent(bot.botName)}" title=${bot.botName + " (" + racename(bot.race) + ")"}>${bot.botName}</a>
+        <a class="name" href="/bot.html?bot=${encodeURIComponent(bot.botName)}" title=${bot.botName + " (" + racename(bot.race) + ")"}>${bot.botName}</a>
         ${racecol(bot.race) === "race_random" ? raceDice("Random race") : ""}
     </div>
 </td>`;

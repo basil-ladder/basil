@@ -5,11 +5,14 @@ To develop or test the site locally, run `./serve`. It uses GitHub's Pages conta
 rebuilds when a file changes. Scripts in `src/` need `npm run build` (or `npm run dev`) as well.
 
 
-# Beta pages
-New versions of pages live under `beta/` (HTML) and `src/beta/` (JS, built to `assets/js/beta/`), next to the classic pages, until they replace them.
-Beta pages use `_layouts/beta.html` with `_includes/beta-head.html` and `beta-header.html`: no w3.css and no Font Awesome font.
+# Pages
+The pages in the root use `_layouts/beta.html` with `_includes/beta-head.html` and `beta-header.html` (no w3.css, no Font Awesome font).
+Their scripts are in `src/beta/`, built to `assets/js/beta/`. The name "beta" is left over from before they replaced the classic pages.
 
-Icons on beta pages come from `assets/icons.svg`. To add one, put its Font Awesome name in `scripts/build-icons.mjs` and run `npm run icons`.
+The classic pages are in `classic/`, with scripts in `src/` built to `assets/js/`. They stay until they break; Build Orders exists only there.
+`beta/` holds forwarding pages, so links shared during the beta still work.
 
-Tests for the beta scripts are in `test/` and run with `npm test` (Vitest with a simulated browser page).
+Icons on the new pages come from `assets/icons.svg`. To add one, put its Font Awesome name in `scripts/build-icons.mjs` and run `npm run icons`.
+
+Tests for the scripts in `src/beta/` are in `test/` and run with `npm test` (Vitest with a simulated browser page).
 Most tests load a whole beta script with sample data, because the scripts render as soon as they load.

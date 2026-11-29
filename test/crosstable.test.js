@@ -10,7 +10,7 @@ const data = {
     ],
 };
 
-async function showCrosstable(url = '/beta/crosstable.html') {
+async function showCrosstable(url = '/crosstable.html') {
     await loadPage('../src/beta/crosstable.js', {
         html: '<div id="crosstableControls"></div><div id="crosstable"></div>',
         url,
@@ -45,12 +45,12 @@ describe('crosstable', () => {
     });
 
     it('shows only the bots from the link, disabled ones included, and their range', async () => {
-        await showCrosstable('/beta/crosstable.html?bot=Charlie&bot=Alpha&bot=Unknown&range=30');
+        await showCrosstable('/crosstable.html?bot=Charlie&bot=Alpha&bot=Unknown&range=30');
         expect(rowNames()).toEqual(['Alpha', 'Charlie']);
         expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/botVsBot_30\.json$/));
         expect($('.presets .active').textContent).toBe('30 days');
         expect($('#crosstableControls input[type="checkbox"]')).toBeNull();
-        expect($('#crosstableControls a').getAttribute('href')).toBe('/beta/crosstable.html');
+        expect($('#crosstableControls a').getAttribute('href')).toBe('/crosstable.html');
     });
 
     it('escapes bot names', async () => {

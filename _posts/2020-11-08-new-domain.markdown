@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: beta
 title:  "Happy second anniversary! Also, new domain: basil-ladder.net"
 categories: basil
 ---

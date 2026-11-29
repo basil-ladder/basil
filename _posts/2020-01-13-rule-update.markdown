@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: beta
 title:  "Basil's first birthday and a rule update"
 categories: basil
 ---

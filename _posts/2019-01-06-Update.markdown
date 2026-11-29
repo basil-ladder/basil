@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: beta
 title: "Updates to Rules and Webpage"
 categories: basil
 ---

@@ -10,7 +10,7 @@ const botCell = bot => html`
 <td class="bot ${racecol(bot.race)}">
     <div>
         <span class="rank ${rankcol(bot.rank)}">${bot.rank}</span>
-        <a class="name${bot.winner ? " winner" : ""}" href="/beta/bot.html?bot=${encodeURIComponent(bot.name)}" title=${bot.name + " (" + racename(bot.race) + ")"}>${bot.name}</a>
+        <a class="name${bot.winner ? " winner" : ""}" href="/bot.html?bot=${encodeURIComponent(bot.name)}" title=${bot.name + " (" + racename(bot.race) + ")"}>${bot.name}</a>
         ${bot.randomBot ? raceDice("Random race, played " + racename(bot.race)) : ""}
         ${bot.crashed ? html`<span class="crashed" title="Crashed">${icon("car-crash")}</span>` : ""}
     </div>

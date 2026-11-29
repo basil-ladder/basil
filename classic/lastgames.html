@@ -1,0 +1,32 @@
+---
+layout: page
+title: Last 24h
+---
+<p class="classic-note"><small>You are looking at the classic version of this page. <a id="newVersion" href="/lastgames.html">New version</a></small></p>
+{% raw %}
+<div id="luckyButton">
+</div>
+<small><a href="#Legend">What do the symbols mean?</a></small>
+<table id="gamesTable" style="table-layout: fixed;">
+</table>
+<a class="normal" name="Legend">
+	<h3>Legend:</h3>
+</a>
+<dl>
+	<dt><i class="fas fa-trophy"></i></dt>
+	<dd>Bot has won the game.</dd>
+	<dt><i class="fas fa-sad-tear"></i></dt>
+	<dd>Bot has lost the game.</dd>
+	<dt><i class="fas fa-stopwatch"></i></dt>
+	<dd>Game timed out (in-game).</dd>
+	<dt><i class="fas fa-fish"></i></dt>
+	<dd>Game timed out (real time).</dd>
+	<dt><i class="fas fa-car-crash"></i></dt>
+	<dd>Bot crashed.</dd>
+	<dt><i class="fas fa-poo-storm"></i></i></dt>
+	<dd>Game didn't start because one of the bots crashed prematurely.</dd>
+</dl>
+<small id="srcRef"></small>
+</table>
+<script src="/assets/js/lastgames.js"></script>
+{% endraw %}

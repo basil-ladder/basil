@@ -26,5 +26,5 @@ export function crosstableUrl(botName, opponentNames, preset) {
     const params = new URLSearchParams();
     [botName, ...opponentNames].forEach(name => params.append("bot", name));
     if ([7, 30, 90].includes(preset)) params.set("range", preset);
-    return "/beta/crosstable.html?" + params;
+    return "/crosstable.html?" + params;
 }

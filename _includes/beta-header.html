@@ -20,14 +20,9 @@
         <div class="trigger">
           {%- for path in page_paths -%}
             {%- assign my_page = site.pages | where: "path", path | first -%}
-            {%- if my_page.title and my_page.url != "/build_orders.html" -%}
-            {%- assign link = my_page.url -%}
-            {%- if my_page.url == "/lastgames.html" -%}{%- assign link = "/beta/lastgames.html" -%}{%- endif -%}
-            {%- if my_page.url == "/ranking.html" -%}{%- assign link = "/beta/ranking.html" -%}{%- endif -%}
-            {%- if my_page.url == "/stats.html" -%}{%- assign link = "/beta/stats.html" -%}{%- endif -%}
-            {%- if my_page.url == "/crosstable.html" -%}{%- assign link = "/beta/crosstable.html" -%}{%- endif -%}
-            <a class="{% if page.url == link %}active {% endif %}page-link" href="{{ link | relative_url }}">{{ my_page.title | escape }}</a>
-            {%- endif -%}
+            {%- unless path contains "classic/" -%}{%- if my_page.title -%}
+            <a class="{% if page.url == my_page.url %}active {% endif %}page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
+            {%- endif -%}{%- endunless -%}
           {%- endfor -%}
         </div>
 

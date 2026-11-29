@@ -1,31 +1,27 @@
 ---
-layout: page
+layout: beta
 title: Last 24h
+permalink: /lastgames.html
+classic_url: /classic/lastgames.html
 ---
 {% raw %}
-<div id="luckyButton">
+<div class="games-toolbar">
+	<div id="luckyButton"></div>
+	<small><a href="#legend">What do the symbols mean?</a></small>
 </div>
-<small><a href="#Legend">What do the symbols mean?</a></small>
-<table id="gamesTable" style="table-layout: fixed;">
-</table>
-<a class="normal" name="Legend">
-	<h3>Legend:</h3>
-</a>
-<dl>
-	<dt><i class="fas fa-trophy"></i></dt>
-	<dd>Bot has won the game.</dd>
-	<dt><i class="fas fa-sad-tear"></i></dt>
-	<dd>Bot has lost the game.</dd>
-	<dt><i class="fas fa-stopwatch"></i></dt>
-	<dd>Game timed out (in-game).</dd>
-	<dt><i class="fas fa-fish"></i></dt>
-	<dd>Game timed out (real time).</dd>
-	<dt><i class="fas fa-car-crash"></i></dt>
-	<dd>Bot crashed.</dd>
-	<dt><i class="fas fa-poo-storm"></i></i></dt>
-	<dd>Game didn't start because one of the bots crashed prematurely.</dd>
+<div id="gamesTable"></div>
+<h3 id="legend">Legend</h3>
+<dl class="legend">
+	<dt><b>Name</b></dt><dd>Won the game. The winner is listed first. If no name is bold, the game has no winner.</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#hourglass-half"></use></svg></dt><dd>Game length (shown on phones).</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#dice"></use></svg></dt><dd>Bot picks a random race. The background shows the race it played.</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car-crash"></use></svg></dt><dd>Crashed.</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#stopwatch"></use></svg></dt><dd>Timed out (in-game time).</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#fish"></use></svg></dt><dd>Timed out (real time).</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#poo-storm"></use></svg></dt><dd>Did not start, because a bot crashed early.</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye"></use></svg> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg></dt><dd>Watch the replay in the browser, or download it.</dd>
+	<dt><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#radiation"></use></svg> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#spider"></use></svg> &hellip;</dt><dd>Many special units in the game. Hover for details.</dd>
 </dl>
 <small id="srcRef"></small>
-</table>
-<script src="assets/js/lastgames.js"></script>
+<script src="/assets/js/beta/lastgames.js"></script>
 {% endraw %}

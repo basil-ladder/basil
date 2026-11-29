@@ -982,17 +982,42 @@ details.disabled-bots {
 .winrate-list.close-opposition {
   // Names get room before the bar; spare width stays on the right instead of spreading the columns.
   grid-template-columns: auto minmax(6em, max-content) auto minmax(3em, 12em) auto;
-  // Race tint behind the name, like the bot cells in the tables.
-  .name-cell {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    min-width: 0;
-    padding: 0.1em 0.4em;
-    border-radius: 3px;
-    @each $race in protoss, terran, zerg, random, unknown {
-      &.race_#{$race} { background-color: var(--race-#{$race}-tint); }
-    }
+}
+// Race tint behind a bot name in lists (close opposition, recent bot updates), like the bot cells in the tables.
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  @each $race in protoss, terran, zerg, random, unknown {
+    &.race_#{$race} { background-color: var(--race-#{$race}-tint); }
+  }
+}
+
+// Home page
+.recent-updates {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content) auto;
+  justify-content: start;
+  align-items: center;
+  gap: 0.3em 0.8em;
+  max-height: 20em;
+  overflow-y: auto;
+  margin: 0 0 1.5em;
+  padding: 0;
+  list-style: none;
+  li { display: contents; }
+  .when {
+    color: var(--text-secondary);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .name-cell { color: inherit; }
+  .new {
+    font-size: 0.8em;
+    color: var(--text-secondary);
   }
 }
 .winrate-list.matchups {

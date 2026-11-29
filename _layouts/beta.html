@@ -10,11 +10,14 @@
     <main class="page-content" aria-label="Content">
       <div class="wrapper">
         <article class="post">
-          <p class="beta-note">You are looking at the new version of this page.
-            <a href="{{ page.classic_url | relative_url }}">Back to the classic version</a></p>
+          {%- if page.classic_url -%}
+          <p class="beta-note">Prefer the old look? <a id="classicVersion" href="{{ page.classic_url | relative_url }}">Classic version</a></p>
+          <script>document.getElementById("classicVersion").search = location.search;</script>
+          {%- endif -%}
           {%- if page.title -%}
           <header class="post-header">
             <h1 class="post-title">{{ page.title | escape }}</h1>
+            {%- if page.collection == "posts" -%}<p class="post-meta">{{ page.date | date: "%b %-d, %Y" }}</p>{%- endif -%}
           </header>
           {%- endif -%}
           <div class="post-content">

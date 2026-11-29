@@ -47,7 +47,7 @@ describe('closestOpponents', () => {
 describe('crosstableUrl', () => {
     it('lists the bot first, then its opponents, and keeps a matching range', () => {
         const url = new URL(crosstableUrl('Me', ['A & B', 'C,D'], 30), 'https://example.org');
-        expect(url.pathname).toBe('/beta/crosstable.html');
+        expect(url.pathname).toBe('/crosstable.html');
         expect(url.searchParams.getAll('bot')).toEqual(['Me', 'A & B', 'C,D']);
         expect(url.searchParams.get('range')).toBe('30');
     });

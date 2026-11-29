@@ -1,11 +1,12 @@
 ---
-layout: page
+layout: beta
 title: Crosstable
+permalink: /crosstable.html
+classic_url: /classic/crosstable.html
 ---
-
-<div id="form"></div>
-<div id="tablePlaceholder" style="width: 100vw;">
-</div>
-
-<script src="assets/js/crosstable.js">
-</script>
+{% raw %}
+<div id="crosstableControls"></div>
+<p class="crosstable-help"><small>Each cell shows the row bot's wins and losses against the column bot. Hover a cell to see both names.</small></p>
+<div id="crosstable" class="crosstable-scroll"></div>
+<script src="/assets/js/beta/crosstable.js"></script>
+{% endraw %}

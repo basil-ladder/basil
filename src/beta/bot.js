@@ -221,7 +221,7 @@ const closeOpponentRow = (s, info) => html`
 <div class="opp">
     ${info ? html`<span class="rank ${rankcol(info.rank)}">${info.rank}</span>` : html`<span></span>`}
     <span class="name-cell ${info ? racecol(info.race) : ""}">
-        <a class="name" href="/beta/bot.html?bot=${encodeURIComponent(s.name)}" title=${s.name + (info ? " (" + racename(info.race) + ")" : "")}>${s.name}</a>
+        <a class="name" href="/bot.html?bot=${encodeURIComponent(s.name)}" title=${s.name + (info ? " (" + racename(info.race) + ")" : "")}>${s.name}</a>
         ${info && racecol(info.race) === "race_random" ? raceDice("Random race") : ""}
     </span>
     ${winRateBar(s.won, s.lost)}

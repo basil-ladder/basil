@@ -56,6 +56,11 @@ export function formatMinutes(seconds) {
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
+// Same 5 days as the home page's "Recent bot updates": authors check there whether their upload landed.
+export function isRecentUpdate(bot) {
+    return bot.enabled && bot.lastUpdated && Date.now() - bot.lastUpdated < 5 * 86400 * 1000;
+}
+
 // ranking.json marks unranked bots "UNRANKED" and unknown dates with Java's Instant.MIN (a huge negative number).
 export function prepareRankingBot(bot) {
     if (bot.rank === "UNRANKED") bot.rank = "U";

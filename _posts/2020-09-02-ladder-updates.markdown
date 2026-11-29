@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: beta
 title:  "Changes to the ladder"
 categories: basil
 ---

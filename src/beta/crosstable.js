@@ -53,7 +53,7 @@ function tableHtml(data, bots) {
     h += "</tr></thead><tbody>";
     bots.forEach((a, pos) => {
         // Only position and name stay in place while scrolling; the ELO scrolls away to leave room on phones.
-        h += '<tr><th class="rowhead ' + racecol(a.race) + '"><div><span class="pos">' + (pos + 1) + '</span><a href="/beta/bot.html?bot=' +
+        h += '<tr><th class="rowhead ' + racecol(a.race) + '"><div><span class="pos">' + (pos + 1) + '</span><a href="/bot.html?bot=' +
             encodeURIComponent(a.name) + '" title="' + escapeHtml(a.name) + '">' + escapeHtml(a.name) + '</a></div></th><th class="elo">' + (a.rating || "") + "</th>";
         for (const o of bots) {
             const won = data.botinfos[a.i].vsBotIdxWon[o.i];
@@ -107,7 +107,7 @@ function renderControls() {
     <span class="presets">${presets.map(([days, label]) => html`
         <button class=${state.range === days ? "active" : ""} @click=${() => update({ range: days })}>${label}</button>`)}
     </span>
-    ${pickedBots.size ? html`<span>Selected bots only. <a href="/beta/crosstable.html">Show all bots</a></span>` : html`
+    ${pickedBots.size ? html`<span>Selected bots only. <a href="/crosstable.html">Show all bots</a></span>` : html`
     <label><input type="checkbox" .checked=${state.enabledOnly} @change=${e => update({ enabledOnly: e.target.checked })}> Enabled only</label>
     <label>ELO <input type="number" inputmode="numeric" placeholder="min" .value=${state.minElo}
         @change=${e => update({ minElo: e.target.value })}></label>
