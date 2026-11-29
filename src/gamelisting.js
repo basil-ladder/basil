@@ -1,166 +1,170 @@
-import axios from 'axios'
-import basil from './basil.js'
 import { html, render } from 'lit-html';
-import tablesorter from 'tablesorter'
-import $ from 'jquery'
+import { dataBaseUrl, formatMinutes, icon, racecol, racename, raceDice, rankcol } from './common.js';
 
+const srcUrl = dataBaseUrl + "stats/games_24h.json";
+const viewerUrl = "https://dgant.github.io/openbw-replay-viewer/?rep=";
+const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+const fullFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
-const botBadge = (bot, game) => html`
-<td class="botbadge ${basil.racecol(bot.race) + (bot.randomBot ? "_random" : "")}">
-    <span class=${basil.rankcol(bot.rank)}>${bot.rank}</span>
-    ${bot.winner ? html`<i class="fas fa-trophy"></i>` : ""}${bot.crashed ? html`<i class="fas fa-car-crash"></i>`
-        : bot.loser ? html`<i class="fas fa-sad-tear"></i>` : ""}
-    <a href="/bot.html?bot=${bot.name}">${bot.name}</a>
-    <div class="float-right normal">
-        ${game.validGame ? html`
-        <a href=${bot.replayUrl}><i class="fas fa-download"></i></a>
-        <!--<a href="http://www.openbw.com/replay-viewer/?rep=${bot.replayUrl}" target="_blank"><i-->
-        <a href="https://bmnielsen.github.io/openbw-replay-viewer/?rep=${bot.replayUrl}" target="_blank"><i
-                class="fas fa-eye"></i></a>
-        ` : ""}
-        <a href="ranking.html#${bot.name}"><i class="fas fa-align-left"></i></a>
+const botCell = bot => html`
+<td class="bot ${racecol(bot.race)}">
+    <div>
+        <span class="rank ${rankcol(bot.rank)}">${bot.rank}</span>
+        <a class="name${bot.winner ? " winner" : ""}" href="/bot.html?bot=${encodeURIComponent(bot.name)}" title=${bot.name + " (" + racename(bot.race) + ")"}>${bot.name}</a>
+        ${bot.randomBot ? raceDice("Random race, played " + racename(bot.race)) : ""}
+        ${bot.crashed ? html`<span class="crashed" title="Crashed">${icon("car-crash")}</span>` : ""}
     </div>
-</td>
-`;
+</td>`;
 
-const tableHeader = (rowStyle) => html`
-<thead>
-    <tr>
-        <th style="width: 20em;">Bot</th>
-        <th style="width: 20em;">Opponent</th>
-        <th style="width: 16em;" class="filter-select">Map</th>
-        <th style="width: 12em;" class="filter-false">Ended At</th>
-        <th class="filter-false" data-sorter="false">Game time</th>
-    </tr>
-</thead>
-`;
+const unitBadge = (show, name, text) => show ? html`<span title=${text}>${icon(name)}</span>` : "";
 
-const table = (games, rowStyle) => html`
-${tableHeader(rowStyle)}
-<tbody>
-    ${games.map(game => html`
-    <tr>
-        ${botBadge(game.botA, game)}
-        ${botBadge(game.botB, game)}
-        <td>${game.map}</td>
-        <td class="nowrap">${game.time}</td>
-        <td class="overlayed">${html`${game.notPlayed ? html`<i class="fas fa-poo-storm" </i> ` : ""}${game.realTimeout
-        ? html`<i class="fas fa-fish"></i> ` : ""}${game.frameTimeout ? html`<i class="fas fa-stopwatch"></i> `
-            : ""}${game.gameTime}`}<div class="overlay">
-                ${game.nukes > 1 ? html`<i class="tooltip fas fa-radiation"><span role="tooltip">${game.nukes}
-                        nukes</span></i>` : ""}
-                ${game.mm >= 400 ? html`<i class="tooltip fas fa-biohazard"><span role="tooltip">${game.mm}
-                        M&M</span></i>` : ""}
-                ${game.cruisercarrier >= 20 ? html`<i class="tooltip fas fa-fighter-jet"><span
-                        role="tooltip">${game.cruisercarrier} BC + Carrier</span></i>` : ""}
-                ${game.arbiter >= 10 ? html`<i class="tooltip fas fa-user-secret"><span role="tooltip">${game.arbiter}
-                        Arbiter</span></i>` : ""}
-                ${game.lurkers >= 100 ? html`<i class="tooltip fas fa-spider"><span role="tooltip">${game.lurkers}
-                        Lurkers</span></i>` : ""}
-                ${game.queens >= 80 ? html`<i class="tooltip fas fa-chess-queen"><span role="tooltip">${game.queens}
-                        Queens</span></i>` : ""}
-                ${game.guardians >= 10 ? html`<i class="tooltip fas fa-pastafarianism"><span
-                        role="tooltip">${game.guardians} Guardians</span></i>` : ""}
-                ${game.defilers >= 10 ? html`<i class="tooltip fas fa-smog"><span role="tooltip">${game.defilers}
-                        Defilers</span></i>` : ""}
-            </div>
-        </td>
-        <!--
-        <td>${game.validGame ? html`<a href="${game.replayUrl}"><i class="fas fa-download"></i></a>` : ""}</td>
-        <td>${game.validGame ? html`<a href="https://bmnielsen.github.io/openbw-replay-viewer/?rep=${game.replayUrl}" target="_blank">OpenBW</a>` : ""}</td>
-        !-->
-    </tr>
-    `)}
-</tbody>
-    `;
+const row = (game, hidden, alt) => {
+    // Winner first, so the eye finds the result without looking for an icon. Crashes can leave no winner.
+    const [first, second] = game.botB.winner ? [game.botB, game.botA] : [game.botA, game.botB];
+    const ended = new Date(game.timestamp * 1000);
+    // Both replays show the same game, the winner's runs a bit longer. A crashed bot's replay may be missing.
+    const replayUrl = (first.crashed && !second.crashed ? second : first).replayUrl;
+    return html`
+<tr ?hidden=${hidden} class=${alt ? "alt" : ""}>
+    ${botCell(first)}
+    ${botCell(second)}
+    <td class="map" title=${game.map}>${game.map}</td>
+    <td class="ended" title=${fullFormat.format(ended)}>${timeFormat.format(ended)}</td>
+    <td class="time">
+        <span class="badges">
+            ${unitBadge(game.notPlayed, "poo-storm", "Did not start: a bot crashed early")}
+            ${unitBadge(game.realTimeout, "fish", "Timed out (real time)")}
+            ${unitBadge(game.frameTimeout, "stopwatch", "Timed out (in-game)")}
+            ${unitBadge(game.nukes > 1, "radiation", game.nukes + " nukes")}
+            ${unitBadge(game.mm >= 400, "biohazard", game.mm + " Marines + Medics")}
+            ${unitBadge(game.cruisercarrier >= 20, "fighter-jet", game.cruisercarrier + " Battlecruisers + Carriers")}
+            ${unitBadge(game.arbiter >= 10, "user-secret", game.arbiter + " Arbiters")}
+            ${unitBadge(game.lurkers >= 100, "spider", game.lurkers + " Lurkers")}
+            ${unitBadge(game.queens >= 80, "chess-queen", game.queens + " Queens")}
+            ${unitBadge(game.guardians >= 10, "pastafarianism", game.guardians + " Guardians")}
+            ${unitBadge(game.defilers >= 10, "smog", game.defilers + " Defilers")}
+        </span>
+        <span class="duration" title="Game length">${icon("hourglass-half")}</span>${game.gameTime || "–"}
+    </td>
+    <td class="actions">
+        ${game.validGame ? html`
+        <a href=${viewerUrl + encodeURIComponent(replayUrl)} target="_blank" title="Watch replay">${icon("eye")}</a>
+        <a href=${replayUrl} title="Download replay">${icon("download")}</a>` : ""}
+    </td>
+</tr>`;
+};
 
-const srcUrl = basil.dataBaseUrl + "stats/games_24h.json";
-const sourceRefText = document.querySelector("#srcRef");
-if (sourceRefText) {
-    const srcRef = html`Source: <a href=${srcUrl}>${srcUrl}</a>`;
-    render(srcRef, sourceRefText);
+const filterControls = (maps, state, update) => html`
+<div class="game-filters">
+    <input type="search" placeholder="Search bot" .value=${state.search}
+        @input=${e => update({ search: e.target.value })}>
+    <select @change=${e => update({ map: e.target.value })}>
+        <option value="">All maps</option>
+        ${maps.map(m => html`<option ?selected=${m === state.map}>${m}</option>`)}
+    </select>
+</div>`;
+
+// Laying out all ~1100 rows took 0.35 s on desktop and over a second on phones.
+const initialRows = 100;
+
+const view = (games, maps, state, update, hideFilters) => {
+    const search = state.search.trim().toLowerCase();
+    const matches = g => (!state.map || g.map === state.map) &&
+        (!search || g.botA.name.toLowerCase().includes(search) || g.botB.name.toLowerCase().includes(search));
+    // Rows are hidden rather than removed: rebuilding 1000+ rows per keystroke took ~0.5 s.
+    let matchCount = 0;
+    const shown = games.map(g => matches(g) && (++matchCount <= initialRows || state.showAll));
+    let visibleCount = 0;
+    const alt = shown.map(s => s && ++visibleCount % 2 === 0);
+    return html`
+${hideFilters ? "" : filterControls(maps, state, update)}
+<table class="games">
+    <thead>
+        <tr>
+            <th colspan="2">Bots</th>
+            <th>Map</th>
+            <th class="ended">Ended</th>
+            <th class="time">Time</th>
+            <th class="actions"><span class="sr-only">Replay</span></th>
+        </tr>
+    </thead>
+    <tbody>${games.map((g, i) => row(g, !shown[i], alt[i]))}</tbody>
+</table>
+${matchCount === 0 ? html`<p class="no-games">No games match.</p>` : ""}
+${matchCount > initialRows && !state.showAll ? html`
+<button class="show-all" @click=${() => update({ showAll: true })}>Show all ${matchCount} games</button>` : ""}`;
+};
+
+function parseGames(data) {
+    const { results, maps, bots } = data;
+    return results.map(g => {
+        const [botA, botB] = [g.botA, g.botB].map(botResult => {
+            const bot = bots[botResult.botIndex];
+            return {
+                name: bot.name,
+                winner: botResult.winner,
+                crashed: botResult.crashed,
+                race: botResult.race || bot.race,
+                randomBot: botResult.race && botResult.race !== bot.race,
+                rank: bot.rank
+            };
+        });
+        const map = maps[g.mapIndex];
+        const events = g.gameEvents && g.gameEvents.reduce((acc, e) => {
+            const m = acc[e.unit] = (acc[e.unit] || {});
+            m[e.event] = e.amount;
+            return acc;
+        }, {}) || {};
+        botA.replayUrl = dataBaseUrl + "bots/" + botA.name + "/" + botA.name + " vs " + botB.name + " " + map + " " + g.gameHash + ".rep";
+        botB.replayUrl = dataBaseUrl + "bots/" + botB.name + "/" + botB.name + " vs " + botA.name + " " + map + " " + g.gameHash + ".rep";
+        return {
+            botA: botA,
+            botB: botB,
+            timestamp: g.endedAt,
+            gameTime: g.frameCount ? formatMinutes(g.frameCount / 24) : undefined,
+            notPlayed: !g.frameCount,
+            validGame: !g.invalidGame && !g.realTimeout,
+            realTimeout: g.realTimeout,
+            frameTimeout: g.frameTimeout,
+            map: map,
+            nukes: events[14] && events[14][6],
+            mm: (events[0] ? events[0][2] : 0) + (events[34] ? events[34][2] : 0),
+            cruisercarrier: (events[72] ? events[72][2] : 0) + (events[12] ? events[12][2] : 0),
+            arbiter: events[71] && events[71][2],
+            lurkers: events[103] && events[103][2],
+            queens: events[45] && events[45][2],
+            guardians: events[44] && events[44][2],
+            defilers: events[46] && events[46][2],
+        };
+    }).sort((a, b) => b.timestamp - a.timestamp);
 }
 
+const sourceRefText = document.querySelector("#srcRef");
+if (sourceRefText) {
+    render(html`Source: <a href=${srcUrl}>${srcUrl}</a>`, sourceRefText);
+}
+
+let gamesRequest;
 
 function renderGameListing(options) {
     const filter = options && options.filter;
-    const rowStyle = options && options.rowStyle;
-    const hideTableSorter = options && options.hideTableSorter;
-    axios.get(srcUrl)
-        .then(function (result) {
-            let data = result.data;
-            let g = data.results;
-            let maps = data.maps;
-            let bots = data.bots;
-            let games = [];
-            for (let i = 0; i < g.length; i++) {
-                const frameCount = g[i].frameCount;
-                let gameTime = undefined;
-                if (frameCount) {
-                    let secs = Math.round(frameCount / 24);
-                    if (secs > 59) gameTime = Math.floor(secs / 60) + "m "; else gameTime = "";
-                    gameTime += Math.ceil(secs % 60) + "s";
-                }
-                let [botA, botB] = [g[i].botA, g[i].botB].map(botResult => {
-                    let bot = bots[botResult.botIndex];
-                    return {
-                        name: bot.name,
-                        winner: botResult.winner,
-                        loser: botResult.loser,
-                        crashed: botResult.crashed,
-                        race: botResult.race || bot.race,
-                        randomBot: botResult.race && botResult.race !== bot.race,
-                        rank: bot.rank
-                    };
-                });
-                let map = maps[g[i].mapIndex];
-                let events = g[i].gameEvents && g[i].gameEvents.reduce((acc, e) => {
-                    let m = acc[e.unit] = (acc[e.unit] || {});
-                    m[e.event] = e.amount;
-                    return acc;
-                }, {}) || {};
-                const gameHash = g[i].gameHash;
-                botA.replayUrl = basil.dataBaseUrl + "bots/" + botA.name + "/" + botA.name + " vs " + botB.name + " " + map + " " + gameHash + ".rep";
-                botB.replayUrl = basil.dataBaseUrl + "bots/" + botB.name + "/" + botB.name + " vs " + botA.name + " " + map + " " + gameHash + ".rep";
-
-                const game = {
-                    botA: botA,
-                    botB: botB,
-                    time: basil.formatDateTime(g[i].endedAt),
-                    timestamp: g[i].endedAt,
-                    gameTime: gameTime,
-                    notPlayed: !frameCount,
-                    validGame: !g[i].invalidGame && !g[i].realTimeout,
-                    realTimeout: g[i].realTimeout,
-                    frameTimeout: g[i].frameTimeout,
-                    map: map,
-                    nukes: events[14] && events[14][6],
-                    mm: (events[0] ? events[0][2] : 0) + (events[34] ? events[34][2] : 0),
-                    cruisercarrier: (events[72] ? events[72][2] : 0) + (events[12] ? events[12][2] : 0),
-                    arbiter: events[71] && events[71][2],
-                    lurkers: events[103] && events[103][2],
-                    queens: events[45] && events[45][2],
-                    guardians: events[44] && events[44][2],
-                    defilers: events[46] && events[46][2],
-                };
-                games.push(game);
-            }
-            // Required for index to work as expected
-            games.sort(function (a, b) {
-                return b.timestamp - a.timestamp;
-            });
-            games = (!filter && games) || filter(games)
-            render(table(games, rowStyle), document.querySelector("#gamesTable"));
-            if (!hideTableSorter) {
-                $("#gamesTable").tablesorter({
-                    widgets: ["filter"],
-                    widgetOptions: {
-                    }
-                });
-            } else {
-                $.tablesorter.destroy($("#gamesTable"), true);
-            }
-        });
+    const hideFilters = options && options.hideFilters;
+    const container = document.querySelector("#gamesTable");
+    gamesRequest = gamesRequest || fetch(srcUrl).then(r => r.json());
+    gamesRequest.then(data => {
+        let games = parseGames(data);
+        if (filter) games = filter(games);
+        const maps = [...new Set(games.map(g => g.map))].sort();
+        const state = { search: "", map: "", showAll: false };
+        const update = change => {
+            Object.assign(state, change);
+            render(view(games, maps, state, update, hideFilters), container);
+        };
+        update({});
+    }).catch(e => {
+        console.error(e);
+        render(html`<p class="no-games">Could not load the games. Please try again later.</p>`, container);
+    });
 }
 
 export default renderGameListing;

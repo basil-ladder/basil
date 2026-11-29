@@ -1,5 +1,5 @@
 import { html, render } from 'lit-html';
-import renderGameListing from './gamelisting';
+import renderGameListing from './gamelisting.js';
 
 renderGameListing();
 
@@ -14,15 +14,13 @@ function rollGames() {
         return a;
     }
     renderGameListing({
-        hideTableSorter: true,
+        hideFilters: true,
         filter: games =>
             shuffle(games.filter(g => !g.botA.crashed && !g.botB.crashed && !g.realTimeout))
                 .slice(0, 10)
                 .map(g => {
                     g.botA.winner = false;
-                    g.botA.loser = false;
                     g.botB.winner = false;
-                    g.botB.loser = false;
                     if (Math.random() < 0.5) {
                         const tmp = g.botA;
                         g.botA = g.botB;
@@ -33,6 +31,6 @@ function rollGames() {
     });
 }
 
-const luckyButton = html`<button class="w3-button w3-blue" @click=${rollGames}>I'm feeling lucky</button>`;
+const luckyButton = html`<button class="lucky" @click=${rollGames}>I'm feeling lucky</button>`;
 
 render(luckyButton, document.querySelector("#luckyButton"));

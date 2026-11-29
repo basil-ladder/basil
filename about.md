@@ -1,5 +1,5 @@
 ---
-layout: beta
+layout: main
 title: About
 ---
 BASIL is a league for AI players competing in Starcraft Broodwar. It started of as an "add-on" for [SSCAIT], where only a single game is played at a time and is streamed live!

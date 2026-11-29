@@ -485,9 +485,9 @@ pre, code {
   }
 }
 
-// Rank badge, race block and dice, the same on every beta page. Scoped to .beta because the
-// classic ranking uses a "rank" class for something else.
-.beta {
+// Rank badge, race block and dice on pages with the main layout (all but /classic/). Scoped to .main because
+// the classic ranking uses a "rank" class for something else.
+.main {
   .rank {
     flex: none;
     display: inline-block;
@@ -772,9 +772,9 @@ img {
 a {
   color: inherit;
 }
-// Beta pages: plain links in the content look like links again. :where() keeps the priority as low as the
+// Main layout: plain links in the content look like links again. :where() keeps the priority as low as the
 // rule above, so styled links (bot names, replay icons) keep their own colours.
-:where(.beta .page-content) a {
+:where(.main .page-content) a {
   color: var(--link-color);
   &:where(:visited) { color: var(--link-visited); }
   &:where(:hover) { color: var(--text-primary); }
@@ -816,7 +816,7 @@ button.show-all {
   }
 }
 
-.beta-note {
+.version-note {
   font-size: 0.85em;
   color: var(--text-secondary);
   a {
@@ -824,7 +824,7 @@ button.show-all {
   }
 }
 
-// Ranking (beta)
+// Ranking
 .rank-change {
   color: var(--text-secondary);
   font-size: 0.8em;
@@ -945,7 +945,7 @@ details.disabled-bots {
   }
 }
 
-// Bot page (beta)
+// Bot page
 .bot-title {
   display: flex;
   align-items: center;
@@ -970,7 +970,7 @@ details.disabled-bots {
 }
 
 // The title badge stays larger than the ones in lists.
-.beta .bot-title .rank {
+.main .bot-title .rank {
   font-size: 1.3em;
 }
 
@@ -1196,7 +1196,7 @@ button.compare {
   }
 }
 
-// Stats page (beta)
+// Stats page
 .stat-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(11em, 1fr));
@@ -1245,7 +1245,7 @@ button.compare {
   }
 }
 
-// Crosstable (beta)
+// Crosstable
 .crosstable-controls {
   display: flex;
   flex-wrap: wrap;

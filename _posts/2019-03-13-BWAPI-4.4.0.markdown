@@ -1,5 +1,5 @@
 ---
-layout: beta
+layout: main
 title: "BWAPI 4.3.0 is dead, long live BWAPI 4.4.0"
 categories: basil bwapi
 ---

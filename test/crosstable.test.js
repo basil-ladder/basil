@@ -11,7 +11,7 @@ const data = {
 };
 
 async function showCrosstable(url = '/crosstable.html') {
-    await loadPage('../src/beta/crosstable.js', {
+    await loadPage('../src/crosstable.js', {
         html: '<div id="crosstableControls"></div><div id="crosstable"></div>',
         url,
         data: { 'stats/botVsBot.json': data, 'stats/botVsBot_30.json': data },

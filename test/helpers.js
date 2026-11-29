@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-// The beta scripts fetch and render as soon as they load, so each test sets up the page and the
+// The page scripts fetch and render as soon as they load, so each test sets up the page and the
 // data first, then loads a fresh copy of the script.
 export async function loadPage(script, { html, url = '/', data = {} }) {
     vi.resetModules();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMinutes, prepareRankingBot, sortByRank } from '../src/beta/common.js';
+import { formatMinutes, prepareRankingBot, sortByRank } from '../src/common.js';
 
 describe('formatMinutes', () => {
     it('writes minutes and two-digit seconds', () => {

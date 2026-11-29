@@ -1,5 +1,5 @@
 ---
-layout: beta
+layout: main
 title:  "Ranking and rule update"
 categories: basil
 ---

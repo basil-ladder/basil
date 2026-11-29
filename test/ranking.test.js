@@ -14,7 +14,7 @@ async function showRanking(bots, url = '/ranking.html') {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(NOW);
     Element.prototype.scrollIntoView = () => {};
-    await loadPage('../src/beta/ranking.js', {
+    await loadPage('../src/ranking.js', {
         html: '<div id="rankingTable"></div><small id="srcRef"></small>',
         url,
         data: { 'stats/ranking.json': bots },

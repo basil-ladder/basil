@@ -8,8 +8,8 @@
     "last 3 ios_saf versions"
   ],
   "scripts": {
-    "dev": "parcel watch src/basil.js src/bot.js src/ranking.js src/lastgames.js src/buildorders.js src/crosstable.js src/stats.js src/beta/lastgames.js src/beta/bot.js src/beta/ranking.js src/beta/stats.js src/beta/crosstable.js src/beta/home.js --dist-dir assets/js --public-url /assets/js/",
-    "build": "parcel build src/basil.js src/bot.js src/ranking.js src/lastgames.js src/buildorders.js src/crosstable.js src/stats.js src/beta/lastgames.js src/beta/bot.js src/beta/ranking.js src/beta/stats.js src/beta/crosstable.js src/beta/home.js --dist-dir assets/js --public-url /assets/js/",
+    "dev": "parcel watch src/classic/basil.js src/classic/bot.js src/classic/ranking.js src/classic/lastgames.js src/classic/buildorders.js src/classic/crosstable.js src/classic/stats.js src/lastgames.js src/bot.js src/ranking.js src/stats.js src/crosstable.js src/home.js --dist-dir assets/js --public-url /assets/js/",
+    "build": "parcel build src/classic/basil.js src/classic/bot.js src/classic/ranking.js src/classic/lastgames.js src/classic/buildorders.js src/classic/crosstable.js src/classic/stats.js src/lastgames.js src/bot.js src/ranking.js src/stats.js src/crosstable.js src/home.js --dist-dir assets/js --public-url /assets/js/",
     "icons": "node scripts/build-icons.mjs",
     "test": "vitest run"
   },

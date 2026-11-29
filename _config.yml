@@ -28,7 +28,7 @@ theme: minima
 plugins:
   - jekyll-feed
 show_excerpts: true
-# Listed explicitly so pages under beta/ stay out of the menu.
+# Listed explicitly: sets the menu order; classic/ entries show only in the classic menu.
 header_pages:
   - about.md
   - crosstable.html

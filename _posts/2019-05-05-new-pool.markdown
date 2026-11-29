@@ -1,5 +1,5 @@
 ---
-layout: beta
+layout: main
 title: "A new map pool: 2019 season 1"
 categories: basil 
 ---

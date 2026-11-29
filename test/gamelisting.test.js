@@ -18,7 +18,7 @@ const game = (i, a, b, extra = {}) => ({
 });
 
 async function showGames(results) {
-    const { default: renderGameListing } = await loadPage('../src/beta/gamelisting.js', {
+    const { default: renderGameListing } = await loadPage('../src/gamelisting.js', {
         html: '<div id="gamesTable"></div>',
         data: { 'stats/games_24h.json': { results, maps: ['Benzene'], bots } },
     });

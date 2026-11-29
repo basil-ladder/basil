@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { closestOpponents, crosstableUrl } from '../src/beta/opponents.js';
+import { closestOpponents, crosstableUrl } from '../src/opponents.js';
 
 // won/lost games against opponent index e
 const games = (e, won, lost) => [

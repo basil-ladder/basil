@@ -6,13 +6,13 @@ rebuilds when a file changes. Scripts in `src/` need `npm run build` (or `npm ru
 
 
 # Pages
-The pages in the root use `_layouts/beta.html` with `_includes/beta-head.html` and `beta-header.html` (no w3.css, no Font Awesome font).
-Their scripts are in `src/beta/`, built to `assets/js/beta/`. The name "beta" is left over from before they replaced the classic pages.
+Pages in the root use `_layouts/main.html` with `_includes/main-head.html` and `main-header.html` (no w3.css, no Font Awesome font).
+Their scripts are in `src/`, built to `assets/js/`.
 
-The classic pages are in `classic/`, with scripts in `src/` built to `assets/js/`. They stay until they break; Build Orders exists only there.
-`beta/` holds forwarding pages, so links shared during the beta still work.
+The classic pages are in `classic/`, with scripts in `src/classic/` built to `assets/js/classic/`. They stay until they break;
+Build Orders exists only there. `beta/` holds forwarding pages, so links shared during the beta still work.
 
-Icons on the new pages come from `assets/icons.svg`. To add one, put its Font Awesome name in `scripts/build-icons.mjs` and run `npm run icons`.
+Icons on the main pages come from `assets/icons.svg`. To add one, put its Font Awesome name in `scripts/build-icons.mjs` and run `npm run icons`.
 
-Tests for the scripts in `src/beta/` are in `test/` and run with `npm test` (Vitest with a simulated browser page).
-Most tests load a whole beta script with sample data, because the scripts render as soon as they load.
+Tests for the scripts in `src/` are in `test/` and run with `npm test` (Vitest with a simulated browser page).
+Most tests load a whole page script with sample data, because the scripts render as soon as they load.

@@ -1,5 +1,5 @@
 ---
-layout: beta
+layout: main
 title:  "BASIL reboot"
 categories: basil
 ---
