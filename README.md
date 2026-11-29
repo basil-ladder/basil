@@ -10,7 +10,7 @@ Pages in the root use `_layouts/main.html` with `_includes/main-head.html` and `
 Their scripts are in `src/`, built to `assets/js/`.
 
 The classic pages are in `classic/`, with scripts in `src/classic/` built to `assets/js/classic/`. They stay until they break;
-Build Orders exists only there. `beta/` holds forwarding pages, so links shared during the beta still work.
+Build Orders exists only there.
 
 Icons on the main pages come from `assets/icons.svg`. To add one, put its Font Awesome name in `scripts/build-icons.mjs` and run `npm run icons`.
 
