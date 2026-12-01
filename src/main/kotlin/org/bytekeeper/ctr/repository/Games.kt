@@ -78,6 +78,10 @@ interface GameResultRepository : CrudRepository<GameResult, Long> {
     @Timed
     fun findByTimeGreaterThan(time: Instant): List<GameResult>
 
+    @EntityGraph(attributePaths = ["botA", "botB", "winner", "loser"])
+    @Timed
+    fun findByTimeGreaterThanEqualAndTimeLessThan(from: Instant, to: Instant): List<GameResult>
+
     @Timed
     fun countByWinnerRaceAndLoserRace(winner: Race, loser: Race): Int
 

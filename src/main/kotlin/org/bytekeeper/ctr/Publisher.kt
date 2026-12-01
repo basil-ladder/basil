@@ -9,6 +9,7 @@ import java.io.Writer
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
+import java.time.Instant
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.ReentrantReadWriteLock
 import java.util.zip.GZIPOutputStream
@@ -50,6 +51,10 @@ class Publisher(private val config: Config,
                 BufferedWriter(OutputStreamWriter(GZIPOutputStream(Files.newOutputStream(statsPath.resolve(file), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING))))
             } else
                 Files.newBufferedWriter(statsPath.resolve(file), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)
+
+
+    fun globalStatsLastModified(file: String): Instant? =
+            statsPath.resolve(file).takeIf { Files.exists(it) }?.let { Files.getLastModifiedTime(it).toInstant() }
 
 
     @Scheduled(cron = "\${basil.publishSchedule:0 */30 * * * *}")
