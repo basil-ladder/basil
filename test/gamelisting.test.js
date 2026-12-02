@@ -7,26 +7,33 @@ const bots = [
     { name: 'Charlie', race: 'RANDOM', rank: 'C' },
 ];
 
+const now = Math.floor(Date.now() / 1000);
+
 const game = (i, a, b, extra = {}) => ({
     botA: { botIndex: a, winner: false, crashed: false },
     botB: { botIndex: b, winner: true, crashed: false },
     mapIndex: 0,
     gameHash: 'hash' + i,
-    endedAt: 1700000000 + i * 60,
+    endedAt: now - 86400 + i * 60,
     frameCount: 24 * 125,
     ...extra,
 });
 
-async function showGames(results) {
-    const { default: renderGameListing } = await loadPage('../src/gamelisting.js', {
-        html: '<div id="gamesTable"></div>',
-        data: { 'stats/games_24h.json': { results, maps: ['Benzene'], bots } },
-    });
+const block = (results, blockBots = bots) => ({ games: { results, maps: ['Benzene'], bots: blockBots } });
+
+// Files not given are empty; null makes a file fail to load.
+async function showBlocks(blocks) {
+    const data = {};
+    for (let i = 0; i < 14; i++) {
+        if (blocks[i] !== null) data[`stats/games_block_${i}.json`] = blocks[i] || block([], []);
+    }
+    const { default: renderGameListing } = await loadPage('../src/gamelisting.js', { html: '<div id="gamesTable"></div>', data });
     renderGameListing();
     await expect.poll(() => $$('table.games tbody tr').length).toBeGreaterThan(0);
 }
 
-const visibleRows = () => $$('table.games tbody tr').filter(tr => !tr.hidden);
+const showGames = results => showBlocks({ 0: block(results) });
+const rows = () => $$('table.games tbody tr');
 
 describe('game list', () => {
     it('lists the winner first, in bold, with the game time as m:ss', async () => {
@@ -55,20 +62,41 @@ describe('game list', () => {
         expect(cell.querySelector('.race-dice').getAttribute('title')).toBe('Random race, played Zerg');
     });
 
-    it('shows 100 games until asked for all', async () => {
-        await showGames(Array.from({ length: 120 }, (_, i) => game(i, 0, 1)));
-        expect(visibleRows()).toHaveLength(100);
-        $('button.show-all').click();
-        await expect.poll(() => visibleRows().length).toBe(120);
+    it('shows 100 games until asked for more', async () => {
+        await showGames(Array.from({ length: 720 }, (_, i) => game(i, 0, 1)));
+        expect(rows()).toHaveLength(100);
+        $('button.show-more').click();
+        expect(rows()).toHaveLength(600);
+        $('button.show-more').click();
+        expect(rows()).toHaveLength(720);
+        expect($('button.show-more')).toBeNull();
     });
 
-    it('keeps the stripes alternating on the rows left after a search', async () => {
-        // Regression: striping by position counted hidden rows, so neighbours could share a colour.
-        await showGames([game(1, 0, 1), game(2, 0, 2), game(3, 1, 2), game(4, 0, 2), game(5, 0, 1)]);
+    it('searches all games, not only the rows shown', async () => {
+        await showGames([game(0, 0, 2), ...Array.from({ length: 150 }, (_, i) => game(i + 1, 0, 1))]);
         const search = $('.game-filters input');
         search.value = 'Charlie';
         search.dispatchEvent(new Event('input'));
-        await expect.poll(() => visibleRows().length).toBe(3);
-        expect(visibleRows().map(tr => tr.classList.contains('alt'))).toEqual([false, true, false]);
+        expect(rows()).toHaveLength(1);
+    });
+
+    it('merges the files newest first, each with its own bot list', async () => {
+        await showBlocks({
+            0: block([game(3, 0, 1)]),
+            5: block([game(1, 0, 1)], [bots[2], bots[0]]),
+            13: block([game(2, 0, 1)], [bots[1], bots[2]]),
+        });
+        expect(rows().map(tr => tr.querySelector('.name').textContent)).toEqual(['Bravo', 'Charlie', 'Alpha']);
+    });
+
+    it('leaves out games older than 7 days', async () => {
+        await showGames([game(1, 0, 1), game(2, 0, 1, { endedAt: now - 8 * 86400 })]);
+        expect(rows()).toHaveLength(1);
+    });
+
+    it('shows the other games and a note when a file fails to load', async () => {
+        await showBlocks({ 0: block([game(1, 0, 1)]), 4: null });
+        expect(rows()).toHaveLength(1);
+        expect($('#gamesTable').textContent).toContain('Some games could not be loaded');
     });
 });

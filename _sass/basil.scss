@@ -547,13 +547,11 @@ $won-color: #88AAEB;
 }
 
 // Columns fit their longest content (bot name, map name) instead of stretching across the page;
-// the two bot columns share what the fixed columns leave, 17em each at full width.
+// the two bot columns share what the fixed columns leave, 15.5em each at full width.
 table.games {
   width: min(100%, 67em);
   // Stronger than the shared stripe so the eye stays on one row across the gap after short names.
-  // The script marks every second visible row; :nth-child would also count the hidden ones.
-  tbody tr:nth-child(even) { background-color: transparent; }
-  tbody tr.alt { background-color: var(--row-stripe-bg); }
+  tbody tr:nth-child(even) { background-color: var(--row-stripe-bg); }
   // Once the table is narrower than 67em (screens below ~1045px) the map gives way first,
   // down to ~152px at the 951px card breakpoint, so the bot names keep their room.
   th:nth-child(2) {
@@ -623,7 +621,7 @@ table.ranking {
     font-weight: 600;
   }
   .ended {
-    width: 6em;
+    width: 9em;
     text-align: right;
   }
   .time {
@@ -802,7 +800,7 @@ svg.icon {
   display: inline;
 }
 
-button.show-all {
+button.show-more {
   display: block;
   margin: 1em auto;
   padding: 0.4em 1.2em;

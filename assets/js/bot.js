@@ -1,4 +1,4 @@
-(()=>{function $parcel$interopDefault(t){return t&&t.__esModule?t.default:t}function $parcel$export(t,e,n,a){Object.defineProperty(t,e,{get:n,set:a,enumerable:!0,configurable:!0})}var $parcel$global=globalThis,$parcel$modules={},$parcel$inits={},parcelRequire=$parcel$global.parcelRequire9829;null==parcelRequire&&((parcelRequire=function(t){if(t in $parcel$modules)return $parcel$modules[t].exports;if(t in $parcel$inits){var e=$parcel$inits[t];delete $parcel$inits[t];var n={id:t,exports:{}};return $parcel$modules[t]=n,e.call(n.exports,n,n.exports),n.exports}var a=Error("Cannot find module '"+t+"'");throw a.code="MODULE_NOT_FOUND",a}).register=function(t,e){$parcel$inits[t]=e},$parcel$global.parcelRequire9829=parcelRequire);var parcelRegister=parcelRequire.register;parcelRegister("hJMcr",function(module,exports){var $j41N8=parcelRequire("j41N8"),$5dCbu=parcelRequire("5dCbu"),$dncJr=parcelRequire("dncJr"),$aPsVO=parcelRequire("aPsVO"),$cFPH9=parcelRequire("cFPH9"),$kLyDc=parcelRequire("kLyDc"),$j0c9z=parcelRequire("j0c9z"),$jPdYE=parcelRequire("jPdYE");let statsBaseUrl=$dncJr.dataBaseUrl+"stats/",botName=new URLSearchParams(location.search).get("bot")||"",narrow=matchMedia("(max-width: 950px)").matches,percent=new Intl.NumberFormat(void 0,{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}),dayFormat=new Intl.DateTimeFormat(void 0,{dateStyle:"medium"}),DAY=86400;(0,$j0c9z.default)({filter:t=>t.filter(t=>t.botA.name===botName||t.botB.name===botName)});let stat=(t,e,n)=>(0,$aPsVO.html)`<div class="stat" title=${n||""}><span>${t}</span>${e}</div>`,botHeader=(t,e)=>(0,$aPsVO.html)`
+(()=>{function $parcel$interopDefault(t){return t&&t.__esModule?t.default:t}function $parcel$export(t,e,n,a){Object.defineProperty(t,e,{get:n,set:a,enumerable:!0,configurable:!0})}var $parcel$global=globalThis,$parcel$modules={},$parcel$inits={},parcelRequire=$parcel$global.parcelRequire9829;null==parcelRequire&&((parcelRequire=function(t){if(t in $parcel$modules)return $parcel$modules[t].exports;if(t in $parcel$inits){var e=$parcel$inits[t];delete $parcel$inits[t];var n={id:t,exports:{}};return $parcel$modules[t]=n,e.call(n.exports,n,n.exports),n.exports}var a=Error("Cannot find module '"+t+"'");throw a.code="MODULE_NOT_FOUND",a}).register=function(t,e){$parcel$inits[t]=e},$parcel$global.parcelRequire9829=parcelRequire);var parcelRegister=parcelRequire.register;parcelRegister("hJMcr",function(module,exports){var $j41N8=parcelRequire("j41N8"),$5dCbu=parcelRequire("5dCbu"),$dncJr=parcelRequire("dncJr"),$aPsVO=parcelRequire("aPsVO"),$cFPH9=parcelRequire("cFPH9"),$kLyDc=parcelRequire("kLyDc"),$j0c9z=parcelRequire("j0c9z"),$jPdYE=parcelRequire("jPdYE");let statsBaseUrl=$dncJr.dataBaseUrl+"stats/",botName=new URLSearchParams(location.search).get("bot")||"",narrow=matchMedia("(max-width: 950px)").matches,percent=new Intl.NumberFormat(void 0,{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}),dayFormat=new Intl.DateTimeFormat(void 0,{dateStyle:"medium"}),DAY=86400;(0,$j0c9z.default)({initialRows:20,filter:t=>t.filter(t=>t.botA.name===botName||t.botB.name===botName)});let stat=(t,e,n)=>(0,$aPsVO.html)`<div class="stat" title=${n||""}><span>${t}</span>${e}</div>`,botHeader=(t,e)=>(0,$aPsVO.html)`
 <div class="bot-title ${(0,$dncJr.racecol)(t.race)}">
     <span class="rank ${(0,$dncJr.rankcol)(t.rank)}">${t.rank}</span>
     <h1>${t.botName}</h1>
@@ -179,7 +179,7 @@ ${t.enabled?"":(0,$aPsVO.html)`<p class="bot-disabled">Disabled: ${t.disabledRea
  * Code distributed by Google as part of the polymer project is also
  * subject to an additional IP rights grant found at
  * http://polymer.github.io/PATENTS.txt
- */var n=parcelRequire("8AGqo");function a(t){let e=r.get(t.type);void 0===e&&(e={stringsArray:new WeakMap,keyString:new Map},r.set(t.type,e));let a=e.stringsArray.get(t.strings);if(void 0!==a)return a;let i=t.strings.join(n.marker);return void 0===(a=e.keyString.get(i))&&(a=new n.Template(t,t.getTemplateElement()),e.keyString.set(i,a)),e.stringsArray.set(t.strings,a),a}let r=new Map}),parcelRegister("j0c9z",function(t,e){let n;$parcel$export(t.exports,"default",()=>y);var a=parcelRequire("aPsVO"),r=parcelRequire("cFPH9"),i=parcelRequire("dncJr");let o=i.dataBaseUrl+"stats/games_24h.json",s="https://dgant.github.io/openbw-replay-viewer/?rep=",l=new Intl.DateTimeFormat(void 0,{hour:"numeric",minute:"2-digit"}),u=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"}),d=t=>(0,a.html)`
+ */var n=parcelRequire("8AGqo");function a(t){let e=r.get(t.type);void 0===e&&(e={stringsArray:new WeakMap,keyString:new Map},r.set(t.type,e));let a=e.stringsArray.get(t.strings);if(void 0!==a)return a;let i=t.strings.join(n.marker);return void 0===(a=e.keyString.get(i))&&(a=new n.Template(t,t.getTemplateElement()),e.keyString.set(i,a)),e.stringsArray.set(t.strings,a),a}let r=new Map}),parcelRegister("j0c9z",function(t,e){let n;$parcel$export(t.exports,"default",()=>_);var a=parcelRequire("aPsVO"),r=parcelRequire("cFPH9"),i=parcelRequire("dncJr");let o=Array.from({length:14},(t,e)=>i.dataBaseUrl+"stats/games_block_"+e+".json"),s=604800,l="https://dgant.github.io/openbw-replay-viewer/?rep=",u=new Intl.DateTimeFormat(void 0,{weekday:"short",hour:"numeric",minute:"2-digit"}),d=new Intl.DateTimeFormat(void 0,{dateStyle:"medium",timeStyle:"short"}),c=t=>(0,a.html)`
 <td class="bot ${(0,i.racecol)(t.race)}">
     <div>
         <span class="rank ${(0,i.rankcol)(t.rank)}">${t.rank}</span>
@@ -187,34 +187,34 @@ ${t.enabled?"":(0,$aPsVO.html)`<p class="bot-disabled">Disabled: ${t.disabledRea
         ${t.randomBot?(0,i.raceDice)("Random race, played "+(0,i.racename)(t.race)):""}
         ${t.crashed?(0,a.html)`<span class="crashed" title="Crashed">${(0,i.icon)("car-crash")}</span>`:""}
     </div>
-</td>`,c=(t,e,n)=>t?(0,a.html)`<span title=${n}>${(0,i.icon)(e)}</span>`:"",h=(t,e,n)=>{let[r,o]=t.botB.winner?[t.botB,t.botA]:[t.botA,t.botB],h=new Date(1e3*t.timestamp),f=(r.crashed&&!o.crashed?o:r).replayUrl;return(0,a.html)`
-<tr ?hidden=${e} class=${n?"alt":""}>
-    ${d(r)}
-    ${d(o)}
+</td>`,h=(t,e,n)=>t?(0,a.html)`<span title=${n}>${(0,i.icon)(e)}</span>`:"",f=t=>{let[e,n]=t.botB.winner?[t.botB,t.botA]:[t.botA,t.botB],r=new Date(1e3*t.timestamp),o=(e.crashed&&!n.crashed?n:e).replayUrl;return(0,a.html)`
+<tr>
+    ${c(e)}
+    ${c(n)}
     <td class="map" title=${t.map}>${t.map}</td>
-    <td class="ended" title=${u.format(h)}>${l.format(h)}</td>
+    <td class="ended" title=${d.format(r)}>${u.format(r)}</td>
     <td class="time">
         <span class="badges">
-            ${c(t.notPlayed,"poo-storm","Did not start: a bot crashed early")}
-            ${c(t.realTimeout,"fish","Timed out (real time)")}
-            ${c(t.frameTimeout,"stopwatch","Timed out (in-game)")}
-            ${c(t.nukes>1,"radiation",t.nukes+" nukes")}
-            ${c(t.mm>=400,"biohazard",t.mm+" Marines + Medics")}
-            ${c(t.cruisercarrier>=20,"fighter-jet",t.cruisercarrier+" Battlecruisers + Carriers")}
-            ${c(t.arbiter>=10,"user-secret",t.arbiter+" Arbiters")}
-            ${c(t.lurkers>=100,"spider",t.lurkers+" Lurkers")}
-            ${c(t.queens>=80,"chess-queen",t.queens+" Queens")}
-            ${c(t.guardians>=10,"pastafarianism",t.guardians+" Guardians")}
-            ${c(t.defilers>=10,"smog",t.defilers+" Defilers")}
+            ${h(t.notPlayed,"poo-storm","Did not start: a bot crashed early")}
+            ${h(t.realTimeout,"fish","Timed out (real time)")}
+            ${h(t.frameTimeout,"stopwatch","Timed out (in-game)")}
+            ${h(t.nukes>1,"radiation",t.nukes+" nukes")}
+            ${h(t.mm>=400,"biohazard",t.mm+" Marines + Medics")}
+            ${h(t.cruisercarrier>=20,"fighter-jet",t.cruisercarrier+" Battlecruisers + Carriers")}
+            ${h(t.arbiter>=10,"user-secret",t.arbiter+" Arbiters")}
+            ${h(t.lurkers>=100,"spider",t.lurkers+" Lurkers")}
+            ${h(t.queens>=80,"chess-queen",t.queens+" Queens")}
+            ${h(t.guardians>=10,"pastafarianism",t.guardians+" Guardians")}
+            ${h(t.defilers>=10,"smog",t.defilers+" Defilers")}
         </span>
         <span class="duration" title="Game length">${(0,i.icon)("hourglass-half")}</span>${t.gameTime||"–"}
     </td>
     <td class="actions">
         ${t.validGame?(0,a.html)`
-        <a href=${s+encodeURIComponent(f)} target="_blank" title="Watch replay">${(0,i.icon)("eye")}</a>
-        <a href=${f} title="Download replay">${(0,i.icon)("download")}</a>`:""}
+        <a href=${l+encodeURIComponent(o)} target="_blank" title="Watch replay">${(0,i.icon)("eye")}</a>
+        <a href=${o} title="Download replay">${(0,i.icon)("download")}</a>`:""}
     </td>
-</tr>`},f=(t,e,n)=>(0,a.html)`
+</tr>`},g=(t,e,n)=>(0,a.html)`
 <div class="game-filters">
     <input type="search" placeholder="Search bot" .value=${e.search}
         @input=${t=>n({search:t.target.value})}>
@@ -222,8 +222,8 @@ ${t.enabled?"":(0,$aPsVO.html)`<p class="bot-disabled">Disabled: ${t.disabledRea
         <option value="">All maps</option>
         ${t.map(t=>(0,a.html)`<option ?selected=${t===e.map}>${t}</option>`)}
     </select>
-</div>`,g=100,p=(t,e,n,r,i)=>{let o=n.search.trim().toLowerCase(),s=t=>(!n.map||t.map===n.map)&&(!o||t.botA.name.toLowerCase().includes(o)||t.botB.name.toLowerCase().includes(o)),l=0,u=t.map(t=>s(t)&&(++l<=g||n.showAll)),d=0,c=u.map(t=>t&&++d%2==0);return(0,a.html)`
-${i?"":f(e,n,r)}
+</div>`,p=500,m=(t,e,n,r,i)=>{let o=n.search.trim().toLowerCase(),s=t.filter(t=>(!n.map||t.map===n.map)&&(!o||t.botA.name.toLowerCase().includes(o)||t.botB.name.toLowerCase().includes(o))),l=s.length-n.rows;return(0,a.html)`
+${i?"":g(e,n,r)}
 <table class="games">
     <thead>
         <tr>
@@ -234,9 +234,11 @@ ${i?"":f(e,n,r)}
             <th class="actions"><span class="sr-only">Replay</span></th>
         </tr>
     </thead>
-    <tbody>${t.map((t,e)=>h(t,!u[e],c[e]))}</tbody>
+    <tbody>${s.slice(0,n.rows).map(f)}</tbody>
 </table>
-${0===l?(0,a.html)`<p class="no-games">No games match.</p>`:""}
-${l>g&&!n.showAll?(0,a.html)`
-<button class="show-all" @click=${()=>r({showAll:!0})}>Show all ${l} games</button>`:""}`};function m(t){let{results:e,maps:n,bots:a}=t;return e.map(t=>{let[e,r]=[t.botA,t.botB].map(t=>{let e=a[t.botIndex];return{name:e.name,winner:t.winner,crashed:t.crashed,race:t.race||e.race,randomBot:t.race&&t.race!==e.race,rank:e.rank}}),o=n[t.mapIndex],s=t.gameEvents&&t.gameEvents.reduce((t,e)=>((t[e.unit]=t[e.unit]||{})[e.event]=e.amount,t),{})||{};return e.replayUrl=i.dataBaseUrl+"bots/"+e.name+"/"+e.name+" vs "+r.name+" "+o+" "+t.gameHash+".rep",r.replayUrl=i.dataBaseUrl+"bots/"+r.name+"/"+r.name+" vs "+e.name+" "+o+" "+t.gameHash+".rep",{botA:e,botB:r,timestamp:t.endedAt,gameTime:t.frameCount?(0,i.formatMinutes)(t.frameCount/24):void 0,notPlayed:!t.frameCount,validGame:!t.invalidGame&&!t.realTimeout,realTimeout:t.realTimeout,frameTimeout:t.frameTimeout,map:o,nukes:s[14]&&s[14][6],mm:(s[0]?s[0][2]:0)+(s[34]?s[34][2]:0),cruisercarrier:(s[72]?s[72][2]:0)+(s[12]?s[12][2]:0),arbiter:s[71]&&s[71][2],lurkers:s[103]&&s[103][2],queens:s[45]&&s[45][2],guardians:s[44]&&s[44][2],defilers:s[46]&&s[46][2]}}).sort((t,e)=>e.timestamp-t.timestamp)}let v=document.querySelector("#srcRef");v&&(0,r.render)((0,a.html)`Source: <a href=${o}>${o}</a>`,v);var y=function(t){let e=t&&t.filter,i=t&&t.hideFilters,s=document.querySelector("#gamesTable");(n=n||fetch(o).then(t=>t.json())).then(t=>{let n=m(t);e&&(n=e(n));let a=[...new Set(n.map(t=>t.map))].sort(),o={search:"",map:"",showAll:!1},l=t=>{Object.assign(o,t),(0,r.render)(p(n,a,o,l,i),s)};l({})}).catch(t=>{console.error(t),(0,r.render)((0,a.html)`<p class="no-games">Could not load the games. Please try again later.</p>`,s)})}}),parcelRegister("jPdYE",function(t,e){$parcel$export(t.exports,"CLOSE_OPPONENT_MIN_GAMES",()=>n),$parcel$export(t.exports,"closestOpponents",()=>a),$parcel$export(t.exports,"crosstableUrl",()=>r);let n=10;function a(t,e){let a={};t.forEach(t=>{let n=a[t.e]=a[t.e]||{won:0,lost:0,name:e[t.e]};1===t.w?n.won++:n.lost++});let r=t=>t.won/(t.won+t.lost),i=t=>t.won+t.lost;return Object.values(a).filter(t=>i(t)>=n).sort((t,e)=>Math.abs(r(t)-.5)-Math.abs(r(e)-.5)||i(e)-i(t)).slice(0,10).sort((t,e)=>r(e)-r(t)||i(e)-i(t))}function r(t,e,n){let a=new URLSearchParams;return[t,...e].forEach(t=>a.append("bot",t)),[7,30,90].includes(n)&&a.set("range",n),"/crosstable.html?"+a}}),parcelRequire("hJMcr")})();
+${0===s.length?(0,a.html)`<p class="no-games">No games match.</p>`:""}
+${l>0?(0,a.html)`
+<button class="show-more" @click=${()=>r({rows:n.rows+p})}>Show ${Math.min(p,l)} more of ${s.length} games</button>`:""}`};function v(t){let{results:e,maps:n,bots:a}=t;return e.map(t=>{let[e,r]=[t.botA,t.botB].map(t=>{let e=a[t.botIndex];return{name:e.name,winner:t.winner,crashed:t.crashed,race:t.race||e.race,randomBot:t.race&&t.race!==e.race,rank:e.rank}}),o=n[t.mapIndex],s=t.gameEvents&&t.gameEvents.reduce((t,e)=>((t[e.unit]=t[e.unit]||{})[e.event]=e.amount,t),{})||{};return e.replayUrl=i.dataBaseUrl+"bots/"+e.name+"/"+e.name+" vs "+r.name+" "+o+" "+t.gameHash+".rep",r.replayUrl=i.dataBaseUrl+"bots/"+r.name+"/"+r.name+" vs "+e.name+" "+o+" "+t.gameHash+".rep",{botA:e,botB:r,timestamp:t.endedAt,gameTime:t.frameCount?(0,i.formatMinutes)(t.frameCount/24):void 0,notPlayed:!t.frameCount,validGame:!t.invalidGame&&!t.realTimeout,realTimeout:t.realTimeout,frameTimeout:t.frameTimeout,map:o,nukes:s[14]&&s[14][6],mm:(s[0]?s[0][2]:0)+(s[34]?s[34][2]:0),cruisercarrier:(s[72]?s[72][2]:0)+(s[12]?s[12][2]:0),arbiter:s[71]&&s[71][2],lurkers:s[103]&&s[103][2],queens:s[45]&&s[45][2],guardians:s[44]&&s[44][2],defilers:s[46]&&s[46][2]}})}let y=document.querySelector("#srcRef");async function b(t){let e=await fetch(t,{cache:"no-cache"});if(!e.ok)throw Error(t+": HTTP "+e.status);return(await e.json()).games}async function x(){let t=await Promise.allSettled(o.map(b)),e=t.filter(t=>"rejected"===t.status);if(e.forEach(t=>console.error(t.reason)),e.length===t.length)throw Error("No game file could be loaded");return{blocks:t.filter(t=>"fulfilled"===t.status).map(t=>t.value),incomplete:e.length>0}}y&&(0,r.render)((0,a.html)`Source files, 12 hours each: ${o.map((t,e)=>(0,a.html)`<a href=${t}>${e}</a> `)}`,y);var _=function({filter:t,hideFilters:e,initialRows:i=100}={}){let o=document.querySelector("#gamesTable");(n=n||x()).then(({blocks:n,incomplete:l})=>{let u=Date.now()/1e3-s,d=n.flatMap(v).filter(t=>t.timestamp>=u).sort((t,e)=>e.timestamp-t.timestamp);t&&(d=t(d));let c=[...new Set(d.map(t=>t.map))].sort(),h={search:"",map:"",rows:i},f=t=>{Object.assign(h,t),(0,r.render)((0,a.html)`
+${l?(0,a.html)`<p class="no-games">Some games could not be loaded. Reload the page to try again.</p>`:""}
+${m(d,c,h,f,e)}`,o)};f({})}).catch(t=>{console.error(t),(0,r.render)((0,a.html)`<p class="no-games">Could not load the games. Please try again later.</p>`,o)})}}),parcelRegister("jPdYE",function(t,e){$parcel$export(t.exports,"CLOSE_OPPONENT_MIN_GAMES",()=>n),$parcel$export(t.exports,"closestOpponents",()=>a),$parcel$export(t.exports,"crosstableUrl",()=>r);let n=10;function a(t,e){let a={};t.forEach(t=>{let n=a[t.e]=a[t.e]||{won:0,lost:0,name:e[t.e]};1===t.w?n.won++:n.lost++});let r=t=>t.won/(t.won+t.lost),i=t=>t.won+t.lost;return Object.values(a).filter(t=>i(t)>=n).sort((t,e)=>Math.abs(r(t)-.5)-Math.abs(r(e)-.5)||i(e)-i(t)).slice(0,10).sort((t,e)=>r(e)-r(t)||i(e)-i(t))}function r(t,e,n){let a=new URLSearchParams;return[t,...e].forEach(t=>a.append("bot",t)),[7,30,90].includes(n)&&a.set("range",n),"/crosstable.html?"+a}}),parcelRequire("hJMcr")})();
 //# sourceMappingURL=bot.js.map

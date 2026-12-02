@@ -1,9 +1,11 @@
 import { html, render } from 'lit-html';
 import { dataBaseUrl, formatMinutes, icon, racecol, racename, raceDice, rankcol } from './common.js';
 
-const srcUrl = dataBaseUrl + "stats/games_24h.json";
+// The server reuses these 14 files in turn, 12 hours of games each, so their order says nothing about their age.
+const blockUrls = Array.from({ length: 14 }, (_, i) => dataBaseUrl + "stats/games_block_" + i + ".json");
+const maxAgeSeconds = 7 * 86400;
 const viewerUrl = "https://dgant.github.io/openbw-replay-viewer/?rep=";
-const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+const timeFormat = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
 const fullFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
 const botCell = bot => html`
@@ -18,14 +20,14 @@ const botCell = bot => html`
 
 const unitBadge = (show, name, text) => show ? html`<span title=${text}>${icon(name)}</span>` : "";
 
-const row = (game, hidden, alt) => {
+const row = game => {
     // Winner first, so the eye finds the result without looking for an icon. Crashes can leave no winner.
     const [first, second] = game.botB.winner ? [game.botB, game.botA] : [game.botA, game.botB];
     const ended = new Date(game.timestamp * 1000);
     // Both replays show the same game, the winner's runs a bit longer. A crashed bot's replay may be missing.
     const replayUrl = (first.crashed && !second.crashed ? second : first).replayUrl;
     return html`
-<tr ?hidden=${hidden} class=${alt ? "alt" : ""}>
+<tr>
     ${botCell(first)}
     ${botCell(second)}
     <td class="map" title=${game.map}>${game.map}</td>
@@ -64,18 +66,14 @@ const filterControls = (maps, state, update) => html`
     </select>
 </div>`;
 
-// Laying out all ~1100 rows took 0.35 s on desktop and over a second on phones.
-const initialRows = 100;
+// A week has over 7000 games; building all their rows at once would block the page.
+const moreRows = 500;
 
 const view = (games, maps, state, update, hideFilters) => {
     const search = state.search.trim().toLowerCase();
-    const matches = g => (!state.map || g.map === state.map) &&
-        (!search || g.botA.name.toLowerCase().includes(search) || g.botB.name.toLowerCase().includes(search));
-    // Rows are hidden rather than removed: rebuilding 1000+ rows per keystroke took ~0.5 s.
-    let matchCount = 0;
-    const shown = games.map(g => matches(g) && (++matchCount <= initialRows || state.showAll));
-    let visibleCount = 0;
-    const alt = shown.map(s => s && ++visibleCount % 2 === 0);
+    const matches = games.filter(g => (!state.map || g.map === state.map) &&
+        (!search || g.botA.name.toLowerCase().includes(search) || g.botB.name.toLowerCase().includes(search)));
+    const remaining = matches.length - state.rows;
     return html`
 ${hideFilters ? "" : filterControls(maps, state, update)}
 <table class="games">
@@ -88,11 +86,11 @@ ${hideFilters ? "" : filterControls(maps, state, update)}
             <th class="actions"><span class="sr-only">Replay</span></th>
         </tr>
     </thead>
-    <tbody>${games.map((g, i) => row(g, !shown[i], alt[i]))}</tbody>
+    <tbody>${matches.slice(0, state.rows).map(row)}</tbody>
 </table>
-${matchCount === 0 ? html`<p class="no-games">No games match.</p>` : ""}
-${matchCount > initialRows && !state.showAll ? html`
-<button class="show-all" @click=${() => update({ showAll: true })}>Show all ${matchCount} games</button>` : ""}`;
+${matches.length === 0 ? html`<p class="no-games">No games match.</p>` : ""}
+${remaining > 0 ? html`
+<button class="show-more" @click=${() => update({ rows: state.rows + moreRows })}>Show ${Math.min(moreRows, remaining)} more of ${matches.length} games</button>` : ""}`;
 };
 
 function parseGames(data) {
@@ -136,29 +134,48 @@ function parseGames(data) {
             guardians: events[44] && events[44][2],
             defilers: events[46] && events[46][2],
         };
-    }).sort((a, b) => b.timestamp - a.timestamp);
+    });
 }
 
 const sourceRefText = document.querySelector("#srcRef");
 if (sourceRefText) {
-    render(html`Source: <a href=${srcUrl}>${srcUrl}</a>`, sourceRefText);
+    render(html`Source files, 12 hours each: ${blockUrls.map((url, i) => html`<a href=${url}>${i}</a> `)}`, sourceRefText);
 }
 
-let gamesRequest;
+async function fetchBlock(url) {
+    // Without "no-cache" the browser may keep a file for hours after the server replaced it with newer games.
+    const response = await fetch(url, { cache: "no-cache" });
+    if (!response.ok) throw new Error(url + ": HTTP " + response.status);
+    return (await response.json()).games;
+}
 
-function renderGameListing(options) {
-    const filter = options && options.filter;
-    const hideFilters = options && options.hideFilters;
+async function fetchBlocks() {
+    const results = await Promise.allSettled(blockUrls.map(fetchBlock));
+    const failed = results.filter(r => r.status === "rejected");
+    failed.forEach(r => console.error(r.reason));
+    if (failed.length === results.length) throw new Error("No game file could be loaded");
+    return { blocks: results.filter(r => r.status === "fulfilled").map(r => r.value), incomplete: failed.length > 0 };
+}
+
+let blocksRequest;
+
+function renderGameListing({ filter, hideFilters, initialRows = 100 } = {}) {
     const container = document.querySelector("#gamesTable");
-    gamesRequest = gamesRequest || fetch(srcUrl).then(r => r.json());
-    gamesRequest.then(data => {
-        let games = parseGames(data);
+    blocksRequest = blocksRequest || fetchBlocks();
+    blocksRequest.then(({ blocks, incomplete }) => {
+        // After a server downtime some files still hold games from an earlier week.
+        const oldest = Date.now() / 1000 - maxAgeSeconds;
+        let games = blocks.flatMap(parseGames)
+            .filter(g => g.timestamp >= oldest)
+            .sort((a, b) => b.timestamp - a.timestamp);
         if (filter) games = filter(games);
         const maps = [...new Set(games.map(g => g.map))].sort();
-        const state = { search: "", map: "", showAll: false };
+        const state = { search: "", map: "", rows: initialRows };
         const update = change => {
             Object.assign(state, change);
-            render(view(games, maps, state, update, hideFilters), container);
+            render(html`
+${incomplete ? html`<p class="no-games">Some games could not be loaded. Reload the page to try again.</p>` : ""}
+${view(games, maps, state, update, hideFilters)}`, container);
         };
         update({});
     }).catch(e => {

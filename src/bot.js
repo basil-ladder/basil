@@ -15,6 +15,8 @@ const dayFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 const DAY = 86400;
 
 renderGameListing({
+    // A week of games would push the charts far down the page.
+    initialRows: 20,
     filter: games => games.filter(game => game.botA.name === botName || game.botB.name === botName)
 });
 
