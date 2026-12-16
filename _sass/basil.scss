@@ -997,7 +997,7 @@ details.disabled-bots {
 // Home page
 .recent-updates {
   display: grid;
-  grid-template-columns: auto minmax(0, max-content) auto;
+  grid-template-columns: auto auto minmax(0, max-content) auto;
   justify-content: start;
   align-items: center;
   gap: 0.3em 0.8em;
@@ -1009,9 +1009,10 @@ details.disabled-bots {
   li { display: contents; }
   .when {
     color: var(--text-secondary);
-    text-align: right;
     font-variant-numeric: tabular-nums;
   }
+  // Right-aligned so the colons line up between "2:02" and "10:24".
+  .time { text-align: right; }
   .name-cell { color: inherit; }
   .new {
     font-size: 0.8em;

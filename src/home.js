@@ -2,11 +2,13 @@ import { html, render } from 'lit-html';
 import { dataBaseUrl, isRecentUpdate, prepareRankingBot, racecol, racename } from './common.js';
 
 const node = document.getElementById("recentUpdates");
-const when = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const day = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+const time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
 
 const item = bot => html`
 <li>
-    <span class="when">${when.format(bot.lastUpdated)}</span>
+    <span class="when">${day.format(bot.lastUpdated)}</span>
+    <span class="when time">${time.format(bot.lastUpdated)}</span>
     <a class="name-cell ${racecol(bot.race)}" href="/bot.html?bot=${encodeURIComponent(bot.botName)}"
         title=${racename(bot.race)}>${bot.botName}</a>
     <span class="new">${bot.won + bot.lost <= 50 ? "new bot" : ""}</span>
