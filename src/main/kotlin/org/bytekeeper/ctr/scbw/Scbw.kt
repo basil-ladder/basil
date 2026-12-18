@@ -398,7 +398,7 @@ class Scbw(
                         )
                     )
                 } else {
-                    if (result.is_crashed) {
+                    if (result.is_crashed == true) {
                         events.post(
                             GameCrashed(
                                 gameId,
@@ -417,7 +417,8 @@ class Scbw(
                             )
                         )
                     } else {
-                        require(result.is_gametime_outed || result.is_realtime_outed)
+                        val gameTimedOut = result.is_gametime_outed == true
+                        require(gameTimedOut || result.is_realtime_outed)
 
                         events.post(GameTimedOut(
                             gameId,
@@ -431,7 +432,7 @@ class Scbw(
                             map,
                             Instant.now(),
                             result.is_realtime_outed,
-                            result.is_gametime_outed,
+                            gameTimedOut,
                             result.game_time,
                             gameConfig.gameName,
                             frameCount))
@@ -534,8 +535,9 @@ class BotJson(
 @JsonIgnoreProperties(ignoreUnknown = true)
 class ResultJson(
     val bots: List<String>,
-    val is_crashed: Boolean = false,
-    val is_gametime_outed: Boolean,
+    // scbw.play writes null for checks it did not reach, e.g. both are null after a realtime timeout.
+    val is_crashed: Boolean?,
+    val is_gametime_outed: Boolean?,
     val is_realtime_outed: Boolean,
     val game_time: Double,
     val winner: String? = null,
