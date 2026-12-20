@@ -21,7 +21,7 @@ const rankChange = bot =>
 const botCell = bot => html`
 <td class="bot ${racecol(bot.race)}">
     <div>
-        <a class="name" href="/bot.html?bot=${encodeURIComponent(bot.botName)}" title=${bot.botName + " (" + racename(bot.race) + ")"}>${bot.botName}</a>
+        <a class="name" href="/bot.html?bot=${encodeURIComponent(bot.botName)}" target="_blank" title=${bot.botName + " (" + racename(bot.race) + ")"}>${bot.botName}</a>
         ${racecol(bot.race) === "race_random" ? raceDice("Random race") : ""}
     </div>
 </td>`;
