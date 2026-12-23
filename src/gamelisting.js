@@ -1,5 +1,6 @@
 import { html, render } from 'lit-html';
 import { dataBaseUrl, formatMinutes, icon, racecol, racename, raceDice, rankcol } from './common.js';
+import { hidePreview, showPreview } from './replaypreview.js';
 
 // The server reuses these 14 files in turn, 12 hours of games each, so their order says nothing about their age.
 const blockUrls = Array.from({ length: 14 }, (_, i) => dataBaseUrl + "stats/games_block_" + i + ".json");
@@ -50,7 +51,8 @@ const row = game => {
     </td>
     <td class="actions">
         ${game.validGame ? html`
-        <a href=${viewerUrl + encodeURIComponent(replayUrl)} target="_blank" title="Watch replay">${icon("eye")}</a>
+        <a href=${viewerUrl + encodeURIComponent(replayUrl)} target="_blank" aria-label="Watch replay"
+            @pointerenter=${e => showPreview(e, replayUrl)} @pointerleave=${hidePreview} @click=${hidePreview}>${icon("eye")}</a>
         <a href=${replayUrl} title="Download replay">${icon("download")}</a>` : ""}
     </td>
 </tr>`;

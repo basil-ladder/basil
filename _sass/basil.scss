@@ -673,6 +673,27 @@ table.ranking {
 
 }
 
+.replay-preview {
+  position: fixed;
+  z-index: 10;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  // Otherwise the popup could take the pointer from the link and close itself.
+  pointer-events: none;
+
+  canvas {
+    display: block;
+    width: 256px;
+    height: 256px;
+    // Not all maps are square.
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+}
+
 .no-games {
   color: var(--text-secondary);
 }
