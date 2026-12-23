@@ -20,13 +20,24 @@ export function showPreview(event, replayUrl) {
     close = () => clearTimeout(timer);
 }
 
+function playerName({ name, color }) {
+    const element = document.createElement("span");
+    element.className = "player";
+    element.textContent = name;
+    element.style.setProperty("--player-color", color);
+    return element;
+}
+
 function open(link, replayUrl) {
     const popup = document.createElement("div");
     popup.className = "replay-preview";
     popup.setAttribute("aria-hidden", "true");
     const canvas = document.createElement("canvas");
-    const caption = document.createElement("span");
-    caption.textContent = "Loading…";
+    const caption = document.createElement("div");
+    const clock = document.createElement("span");
+    clock.className = "clock";
+    clock.textContent = "Loading…";
+    caption.append(clock);
     popup.append(canvas, caption);
 
     const { left, top } = link.getBoundingClientRect();
@@ -44,12 +55,16 @@ function open(link, replayUrl) {
 
     const fail = error => {
         console.error(error);
-        caption.textContent = "No preview available";
+        caption.replaceChildren("No preview available");
     };
     import(playerUrl).then(({ playPreview }) => {
         if (closed) return;
         stop = playPreview(canvas, replayUrl, {
-            onTime: seconds => caption.textContent = formatMinutes(Math.floor(seconds)),
+            onStart: ([first, second]) => {
+                caption.prepend(playerName(first));
+                caption.append(playerName(second));
+            },
+            onTime: seconds => clock.textContent = formatMinutes(Math.floor(seconds)),
             onError: fail,
         });
     }).catch(fail);

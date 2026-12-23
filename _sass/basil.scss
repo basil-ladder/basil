@@ -678,7 +678,9 @@ table.ranking {
   z-index: 10;
   padding: 6px;
   border: 1px solid var(--border-color);
-  background: var(--bg-primary);
+  // Dark in both themes: white and yellow player names cannot be read on a light background.
+  background: #111;
+  color: #ddd;
   text-align: center;
   font-variant-numeric: tabular-nums;
   // Otherwise the popup could take the pointer from the link and close itself.
@@ -691,6 +693,33 @@ table.ranking {
     // Not all maps are square.
     object-fit: contain;
     image-rendering: pixelated;
+  }
+
+  > div {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    width: 256px;
+    font-size: 12px;
+  }
+
+  .player {
+    flex: 1 1 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: bold;
+    // The minimap's colour, but blue and brown need more light to be readable as text.
+    // Quoted, because the Sass of GitHub Pages would try to compute max() itself.
+    color: unquote("oklch(from var(--player-color) max(l, 0.62) c h)");
+
+    &:first-child {
+      text-align: right;
+    }
+
+    &:last-child {
+      text-align: left;
+    }
   }
 }
 
