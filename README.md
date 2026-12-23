@@ -12,6 +12,10 @@ Their scripts are in `src/`, built to `assets/js/`.
 The classic pages are in `classic/`, with scripts in `src/classic/` built to `assets/js/classic/`. They stay until they break;
 Build Orders exists only there.
 
+Pointing at a replay's eye icon plays a small preview (`src/replaypreview.js`). The preview comes from a
+[bwroom release](https://github.com/Bytekeeper/bwroom/releases), which `.github/workflows/pages.yml` adds when it publishes the page.
+To try it locally, unpack that release's `bw-preview.zip` into `assets/preview/`.
+
 Icons on the main pages come from `assets/icons.svg`. To add one, put its Font Awesome name in `scripts/build-icons.mjs` and run `npm run icons`.
 
 Tests for the scripts in `src/` are in `test/` and run with `npm test` (Vitest with a simulated browser page).
