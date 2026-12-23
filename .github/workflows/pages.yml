@@ -13,8 +13,8 @@ permissions:
 
 env:
   # To update the preview, change both values.
-  PREVIEW_URL: https://github.com/Bytekeeper/bwroom/releases/download/preview-1/bw-preview.zip
-  PREVIEW_SHA256: 0c4d9388325556447f7d97cdf3549787d6195c45b051b077f5beed3b214b114b
+  PREVIEW_URL: https://github.com/Bytekeeper/bwroom/releases/download/preview-2/bw-preview.zip
+  PREVIEW_SHA256: 8d591827bfd491c27568d883ca64132f3dfa525d8693b04c86cfd2cda9353acc
 
 jobs:
   build:
