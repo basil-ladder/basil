@@ -1,0 +1,49 @@
+# Builds the page like GitHub's automatic build does, adds the replay preview and publishes it.
+name: Publish the page
+
+on:
+  push:
+    branches: [gh-pages]
+  pull_request:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # To update the preview, change both values.
+  PREVIEW_URL: https://github.com/Bytekeeper/bwroom/releases/download/preview-1/bw-preview.zip
+  PREVIEW_SHA256: 0c4d9388325556447f7d97cdf3549787d6195c45b051b077f5beed3b214b114b
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add the replay preview
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/preview.zip" "$PREVIEW_URL"
+          echo "$PREVIEW_SHA256  $RUNNER_TEMP/preview.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/preview.zip" -d assets/preview
+      - uses: actions/jekyll-build-pages@v1
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    # A pull request only checks that the page builds.
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # A newer push replaces a deploy still waiting, but never cuts one off midway.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
