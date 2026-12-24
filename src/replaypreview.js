@@ -28,17 +28,40 @@ function playerName({ name, color }) {
     return element;
 }
 
+function unitRow(unit) {
+    const row = document.createElement("div");
+    // Unused places stay, so that a unit type keeps its row.
+    if (!unit) return row;
+    const icon = document.createElement("img");
+    icon.src = unit.icon;
+    icon.alt = "";
+    row.append(icon, unit.count);
+    return row;
+}
+
+function showUnits(side, { supply, workers, units }) {
+    const total = document.createElement("strong");
+    total.textContent = supply;
+    side.replaceChildren(total, ...[workers, ...units].map(unitRow));
+}
+
 function open(link, replayUrl) {
     const popup = document.createElement("div");
     popup.className = "replay-preview";
     popup.setAttribute("aria-hidden", "true");
     const canvas = document.createElement("canvas");
+    const sides = [0, 1].map(() => {
+        const side = document.createElement("div");
+        side.className = "units";
+        return side;
+    });
     const caption = document.createElement("div");
+    caption.className = "caption";
     const clock = document.createElement("span");
     clock.className = "clock";
     clock.textContent = "Loading…";
     caption.append(clock);
-    popup.append(canvas, caption);
+    popup.append(sides[0], canvas, sides[1], caption);
 
     const { left, top } = link.getBoundingClientRect();
     popup.style.right = document.documentElement.clientWidth - left + 8 + "px";
@@ -64,6 +87,7 @@ function open(link, replayUrl) {
                 caption.prepend(playerName(first));
                 caption.append(playerName(second));
             },
+            onUnits: players => sides.forEach((side, i) => showUnits(side, players[i])),
             onTime: seconds => clock.textContent = formatMinutes(Math.floor(seconds)),
             onError: fail,
         });

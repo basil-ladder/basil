@@ -674,6 +674,10 @@ table.ranking {
 }
 
 .replay-preview {
+  display: grid;
+  // Equal sides keep the clock in the middle of the map.
+  grid-template-columns: 72px 256px 72px;
+  column-gap: 6px;
   position: fixed;
   z-index: 10;
   padding: 6px;
@@ -695,12 +699,43 @@ table.ranking {
     image-rendering: pixelated;
   }
 
-  > div {
+  .caption {
+    grid-column: 1 / -1;
     display: flex;
     justify-content: center;
     gap: 6px;
-    width: 256px;
+    min-width: 0;
     font-size: 12px;
+  }
+
+  .units {
+    font-size: 14px;
+
+    strong {
+      display: block;
+      font-size: 20px;
+      line-height: 32px;
+    }
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+    }
+
+    // The first player's column mirrors the second one's, with the icons next to the map.
+    &:first-child {
+      text-align: right;
+
+      div {
+        flex-direction: row-reverse;
+      }
+    }
+
+    &:not(:first-child) {
+      text-align: left;
+    }
   }
 
   .player {
