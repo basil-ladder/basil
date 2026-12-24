@@ -1099,10 +1099,14 @@ details.disabled-bots {
   position: relative;
   display: block;
   border: 0;
+  overflow: hidden;
   img {
     display: block;
     width: 100%;
     height: 100%;
+    // Blurred so the still doesn't pass for the live picture; scaled to push the blur's faded edges out of view.
+    filter: blur(2px);
+    transform: scale(1.02);
   }
 }
 .stream-label {
