@@ -33,7 +33,9 @@ class RankingsPublisher(
                 writer.writeValue(
                     out, allBots
                         .map {
-                            val lastUpdated = botSources.botInfoOf(it.name)?.lastUpdated ?: it.lastUpdated
+                            // Sources report Instant.MIN if they don't know the update time, e.g. after a failed download.
+                            val lastUpdated = botSources.botInfoOf(it.name)?.lastUpdated?.takeIf { it != Instant.MIN }
+                                ?: it.lastUpdated
                             val lastUpdatedEpoch = lastUpdated?.epochSecond
                             if (lastUpdatedEpoch != null && lastUpdatedEpoch < 0) {
                                 log.warn("Update timestamp of '${it.name}' is invalid: ${lastUpdated} -> ${lastUpdatedEpoch}")

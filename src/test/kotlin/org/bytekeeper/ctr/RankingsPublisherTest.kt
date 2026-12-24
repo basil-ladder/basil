@@ -62,4 +62,20 @@ class RankingsPublisherTest {
         )
     }
 
+    @Test
+    fun `should publish update time of installed version if download failed`() {
+        // GIVEN
+        val installed = Instant.ofEpochSecond(1234)
+        val botA = Bot(-1, true, null, "botA", Race.PROTOSS, "", installed, false, null, 100, 1000)
+        BDDMockito.given(botRepository.findAll()).willReturn(listOf(botA))
+        BDDMockito.given(botSources.botInfoOf("botA"))
+            .willReturn(BasilSource.BotInfo(name = "botA", raceValue = "Protoss"))
+
+        // WHEN
+        sut.handle(PreparePublish())
+
+        // THEN
+        Assertions.assertThat(statsWriter.toString()).contains(""""lastUpdated":1234,""")
+    }
+
 }
