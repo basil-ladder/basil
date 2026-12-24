@@ -24,3 +24,19 @@ ${recent.length ? html`<ul class="recent-updates">${recent.map(item)}</ul>`
     console.error(e);
     render(html`<p><small>Could not load the recent bot updates.</small></p>`, node);
 });
+
+// Twitch is contacted only after this click, so visitors who don't watch are not tracked.
+const stream = document.getElementById("stream");
+stream.addEventListener("click", e => {
+    // Twitch requires 400x300 for its player: in a smaller box the link opens Twitch instead.
+    const tooSmall = stream.clientWidth < 400 || stream.clientHeight < 300;
+    if (tooSmall || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const player = document.createElement("iframe");
+    player.className = "stream";
+    player.title = "BASIL live stream on Twitch";
+    player.allow = "autoplay; fullscreen";
+    player.src = `https://player.twitch.tv/?channel=basilladder&parent=${location.hostname}&autoplay=true`;
+    stream.replaceWith(player);
+    player.focus();
+});
